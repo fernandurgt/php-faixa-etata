@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="PrjFaixaEtaria"/>
+        <attribute name="authors" value="fernando.sfelix"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-08-27 05:18:27 "/>
+        <attribute name="created" value="ZmVybmFuZG8uc2ZlbGl4O1NBTjA3MTc0NTlXMTEtMTsyMDI1LTA4LTI3OyIwNDozNTo1MSAiOzM2MTU="/>
+        <attribute name="edited" value="ZmVybmFuZG8uc2ZlbGl4O1NBTjA3MTc0NTlXMTEtMTsyMDI1LTA4LTI3OyIwNToxODoyNyAiOzI7MzcyOQ=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="Criar um programa que receba o nome do usu&#225;rio e a idade do mesmo. &#10;Ao final deve informar o nome do usu&#225;rio, sua idade e em qual faixa et&#225;ria ele se&#10;encontra. Tamb&#233;m deve dizer se ele pode ingressar no sistema ou n&#227;o. Se puder, &#10;dever&#225; ser mostrado, bem vindo e o nome do usu&#225;rio. Se n&#227;o puder, mostrar&#225; Acesso&#10;Negado! Apenas maior de 18 pode ingressar!&#13;&#10;&#13;&#10;Menor que 12     -&gt; Crian&#231;a&#10;De 12 a 18       -&gt; Adolescente&#10;18 a 25          -&gt; Jovem&#10;26 a 60          -&gt; Adulto&#10;Mais de 60 anos  -&gt; Melhor idade"/>
+            <declare name="nome" type="String" array="False" size=""/>
+            <declare name="idade" type="Integer" array="False" size=""/>
+            <declare name="faixaEtaria" type="String" array="False" size=""/>
+            <output expression="&quot;Qual seu nome ? &quot;" newline="True"/>
+            <input variable="nome"/>
+            <output expression="&quot;Qual sua idade? &quot;" newline="True"/>
+            <input variable="idade"/>
+            <if expression="idade &lt; 12">
+                <then>
+                    <assign variable="faixaEtaria" expression="&quot;Crian&#231;a&quot;"/>
+                </then>
+                <else>
+                    <if expression="idade &lt;= 18">
+                        <then>
+                            <assign variable="faixaEtaria" expression="&quot;Adolescente&quot;"/>
+                        </then>
+                        <else>
+                            <if expression="idade &lt;=25">
+                                <then>
+                                    <assign variable="faixaEtaria" expression="&quot;Jovem&quot;"/>
+                                </then>
+                                <else>
+                                    <if expression="idade &lt;= 60">
+                                        <then>
+                                            <assign variable="faixaEtaria" expression="&quot;Adulto&quot;"/>
+                                        </then>
+                                        <else>
+                                            <assign variable="faixaEtaria" expression="&quot;Melhor Idade&quot;"/>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <if expression="idade &gt;= 18">
+                <then>
+                    <output expression="&quot;Bem-vindo &quot; &amp;nome&amp; &quot; voc&#234; tem &quot; &amp;idade&amp; &quot; anos, e  sua faixet&#225;ria permite que voc&#234; ingresse  no recinto, pois voc&#234; faz parte do grupo de &quot; &amp;faixaEtaria&amp; &quot;!&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;ERRO! Acesso negado, apenas pessoas maiores de idade podem ingressar! &quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
